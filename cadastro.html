@@ -8,7 +8,7 @@
 :root{--bg:#0b1220;--panel:#121e30;--text:#f4f7fb;--muted:#a9b7c9;--mint:#64e6bd;--line:#29394e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#193553 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:720px;margin:auto;padding:28px 22px}a{color:var(--mint)}.brand{font-size:1.3rem;font-weight:850;text-decoration:none}.brand span{color:var(--mint)}.panel{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}h1{line-height:1.1;letter-spacing:-1px}.muted{color:var(--muted)}label{display:block;margin:16px 0 7px;color:#dce6f2;font-size:.94rem}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1524;color:white;font:inherit}input[type=checkbox]{width:auto}.check{display:flex;align-items:flex-start;gap:10px}.check label{margin:0}.btn{margin-top:20px;border:0;border-radius:11px;padding:13px 18px;background:var(--mint);color:#082019;font-weight:800;font-size:1rem;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.notice{font-size:.86rem;color:var(--muted)}.status{padding:12px;border-radius:10px;margin-top:14px;display:none}.status.show{display:block}.status.error{background:#5a252c}.status.ok{background:#153d35}.hidden{display:none!important}.back{display:inline-block;margin-top:20px}
 </style>
-</head>
+<link rel="stylesheet" href="assets/pixcred-loader.css"></head>
 <body><main class="wrap">
 <a class="brand" href="index.html">Pix<span>Cred</span></a>
 <section class="panel">
@@ -48,4 +48,4 @@ catch(err){showStatus('Não foi possível registrar agora. Verifique a configura
 finally{submit.disabled=false;submit.textContent='Enviar interesse'}
 });
 function pixcredConfigReady(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
-</script></body></html>
+</script><script src="assets/pixcred-loader.js"></script></body></html>
