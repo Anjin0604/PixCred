@@ -52,5 +52,8 @@ Não usar uma senha fixa no código, armazenamento local do navegador como auten
 - Conferir política de privacidade, termos, contratos e avisos com profissional jurídico.
 - Só então habilitar o formulário real e divulgar o serviço.
 
-## Próxima entrega técnica
-Com as decisões de negócio e um backend escolhido, implementar API, banco, autenticação e painel. Até lá, manter os botões como informativos e não receber dados financeiros reais.
+## Estrutura inicial criada no repositório
+Foram adicionados um pré-cadastro com três tipos de interesse (buscar crédito, parceria institucional e avaliar oferta de recursos próprios), um painel administrativo com autenticação Supabase, um esquema SQL com políticas RLS e uma minuta de privacidade. Esses arquivos são uma base técnica, não significam que o backend esteja provisionado ou pronto para produção.
+
+## Próxima etapa obrigatória
+Criar o projeto Supabase, executar `supabase/schema.sql`, criar o usuário administrador e autorizá-lo manualmente na tabela `admins`. Depois, configurar `supabase-config.js` somente com a URL do projeto e a chave pública. Testar inserção pública e bloqueio de leitura por usuários não administradores antes de ativar a coleta real. Completar e revisar a minuta de privacidade e validar o modelo jurídico/regulatório antes de operar.
