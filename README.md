@@ -19,3 +19,14 @@ Leia docs/PLANO-DA-PLATAFORMA.md antes de ativar coleta de dados ou qualquer ope
 - Não use o GitHub Pages para guardar dados de clientes ou proteger uma área administrativa.
 - Não prometa aprovação e nunca cobre taxa antecipada para liberar empréstimo.
 - Antes de intermediar crédito ou emprestar recursos próprios, valide a estrutura jurídica e regulatória aplicável, formalize contratos e políticas e trabalhe somente com parceiros devidamente autorizados.
+
+
+## Pré-cadastro e administração (estrutura em preparação)
+- `cadastro.html`: formulário de interesse, sem documentos ou dados bancários.
+- `admin.html`: painel com autenticação Supabase e autorização por tabela de administradores.
+- `supabase/schema.sql`: tabelas e políticas de segurança (RLS).
+- `supabase/README.md`: instruções de configuração do backend.
+- `supabase-config.example.js`: modelo de configuração com chave pública.
+- `privacidade.html`: minuta de aviso de privacidade; precisa ser completada e revisada antes de coletar dados reais.
+
+**Atenção:** o formulário permanece inativo até configurar um projeto Supabase e executar o SQL. Não ative coleta real antes de completar o aviso de privacidade e testar as políticas com contas não administrativas.
