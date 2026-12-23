@@ -10,8 +10,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 let client=null,user=null;const loginPanel=document.getElementById('loginPanel'),dash=document.getElementById('dashboard'),loginMsg=document.getElementById('loginMsg'),dashMsg=document.getElementById('dashMsg');
-function configured(){return window.supabase&&window.PIXCRED_CONFIG&&PIX_CRED_CONFIG_READY()}
-function PIX_CRED_CONFIG_READY(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
+function configured(){return window.supabase&&window.PIXCRED_CONFIG&&pixcredConfigReady()}
+function pixcredConfigReady(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
 function message(el,t){el.textContent=t}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function enter(){loginPanel.classList.add('hidden');dash.classList.remove('hidden');await loadRows()}
