@@ -38,7 +38,7 @@ const params=new URLSearchParams(location.search);if(params.get('type')==='partn
 function syncKind(){amountWrap.classList.toggle('hidden',kind.value!=='seeking_credit')}kind.addEventListener('change',syncKind);syncKind();
 function showStatus(msg,type){statusBox.textContent=msg;statusBox.className='status show '+type}
 form.addEventListener('submit',async e=>{e.preventDefault();if(document.getElementById('website').value)return;
-if(!window.supabase||!window.PIXCRED_CONFIG||!PIX CRED_CONFIG_READY()){showStatus('O cadastro ainda não foi ativado. A equipe está configurando o canal seguro. Tente novamente mais tarde.','error');return}
+if(!window.supabase||!window.PIXCRED_CONFIG||!pixcredConfigReady()){showStatus('O cadastro ainda não foi ativado. A equipe está configurando o canal seguro. Tente novamente mais tarde.','error');return}
 const client=window.supabase.createClient(window.PIXCRED_CONFIG.url,window.PIXCRED_CONFIG.anonKey);
 const payload={kind:kind.value,full_name:document.getElementById('name').value.trim(),contact:document.getElementById('contact').value.trim(),amount_range:kind.value==='seeking_credit'?(document.getElementById('range').value||null):null,consent:true};
 if(payload.full_name.length<2||payload.contact.length<5){showStatus('Confira seu nome e contato.','error');return}
@@ -47,5 +47,5 @@ try{const {error}=await client.from('interests').insert(payload);if(error)throw 
 catch(err){showStatus('Não foi possível registrar agora. Verifique a configuração do serviço ou tente mais tarde. Nenhum documento ou dado bancário deve ser enviado.','error')}
 finally{submit.disabled=false;submit.textContent='Enviar interesse'}
 });
-function PIX CRED_CONFIG_READY(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
+function pixcredConfigReady(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
 </script></body></html>
