@@ -34,7 +34,7 @@
 <script src="supabase-config.js"></script>
 <script>
 const kind=document.getElementById('kind'),amountWrap=document.getElementById('amountWrap'),form=document.getElementById('interestForm'),statusBox=document.getElementById('status'),submit=document.getElementById('submit');
-const params=new URLSearchParams(location.search);if(params.get('type')==='partner')kind.value='credit_partner';
+const params=new URLSearchParams(location.search);if(params.get('type')==='partner')kind.value='institution_partner';
 function syncKind(){amountWrap.classList.toggle('hidden',kind.value!=='seeking_credit')}kind.addEventListener('change',syncKind);syncKind();
 function showStatus(msg,type){statusBox.textContent=msg;statusBox.className='status show '+type}
 form.addEventListener('submit',async e=>{e.preventDefault();if(document.getElementById('website').value)return;
