@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>PixCred | Cadastro de interesse</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--text:#f4f7fb;--muted:#a9b7c9;--mint:#64e6bd;--line:#29394e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#193553 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:720px;margin:auto;padding:28px 22px}a{color:var(--mint)}.brand{font-size:1.3rem;font-weight:850;text-decoration:none}.brand span{color:var(--mint)}.panel{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}h1{line-height:1.1;letter-spacing:-1px}.muted{color:var(--muted)}label{display:block;margin:16px 0 7px;color:#dce6f2;font-size:.94rem}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1524;color:white;font:inherit}input[type=checkbox]{width:auto}.check{display:flex;align-items:flex-start;gap:10px}.check label{margin:0}.btn{margin-top:20px;border:0;border-radius:11px;padding:13px 18px;background:var(--mint);color:#082019;font-weight:800;font-size:1rem;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.notice{font-size:.86rem;color:var(--muted)}.status{padding:12px;border-radius:10px;margin-top:14px;display:none}.status.show{display:block}.status.error{background:#5a252c}.status.ok{background:#153d35}.hidden{display:none!important}.back{display:inline-block;margin-top:20px}
+</style>
+</head>
+<body><main class="wrap">
+<a class="brand" href="index.html">Pix<span>Cred</span></a>
+<section class="panel">
+<p class="muted">PRÉ-CADASTRO DE INTERESSE</p><h1>Vamos entender como podemos ajudar.</h1>
+<p class="muted">Este formulário registra apenas seu interesse para que a equipe possa entrar em contato. Não é uma proposta, análise ou aprovação de crédito.</p>
+<form id="interestForm">
+<label for="kind">O que você procura?</label>
+<select id="kind" required><option value="seeking_credit">Quero encontrar opções de crédito</option><option value="credit_partner">Quero conversar sobre parceria</option></select>
+<label for="name">Nome</label><input id="name" maxlength="100" autocomplete="name" required>
+<label for="contact">E-mail ou telefone para retorno</label><input id="contact" maxlength="120" autocomplete="email" required>
+<div id="amountWrap"><label for="range">Faixa aproximada de valor (opcional)</label><select id="range"><option value="">Prefiro não informar</option><option value="ate_1000">Até R$ 1.000</option><option value="1000_5000">R$ 1.000 a R$ 5.000</option><option value="5000_10000">R$ 5.000 a R$ 10.000</option><option value="acima_10000">Acima de R$ 10.000</option></select></div>
+<div class="hidden" aria-hidden="true"><label for="website">Não preencha este campo</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<div class="check" style="margin-top:20px"><input id="consent" type="checkbox" required><label for="consent">Autorizo a PixCred a usar estes dados mínimos para responder ao meu contato, conforme o aviso de privacidade.</label></div>
+<p class="notice">Não informe CPF, RG, senha, dados bancários, cartão, extratos ou envie documentos. Seus dados não devem ser usados para decisão automatizada de crédito nesta etapa.</p>
+<button class="btn" id="submit" type="submit">Enviar interesse</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+<a class="back" href="index.html">← Voltar ao site</a>
+</section>
+<p class="notice">A PixCred ainda está estruturando sua operação. O envio não cria obrigação de concessão, intermediação ou contratação. Não pague taxas antecipadas para liberar empréstimo.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const kind=document.getElementById('kind'),amountWrap=document.getElementById('amountWrap'),form=document.getElementById('interestForm'),statusBox=document.getElementById('status'),submit=document.getElementById('submit');
+const params=new URLSearchParams(location.search);if(params.get('type')==='partner')kind.value='credit_partner';
+function syncKind(){amountWrap.classList.toggle('hidden',kind.value!=='seeking_credit')}kind.addEventListener('change',syncKind);syncKind();
+function showStatus(msg,type){statusBox.textContent=msg;statusBox.className='status show '+type}
+form.addEventListener('submit',async e=>{e.preventDefault();if(document.getElementById('website').value)return;
+if(!window.supabase||!window.PIXCRED_CONFIG||!PIX CRED_CONFIG_READY()){showStatus('O cadastro ainda não foi ativado. A equipe está configurando o canal seguro. Tente novamente mais tarde.','error');return}
+const client=window.supabase.createClient(window.PIXCRED_CONFIG.url,window.PIXCRED_CONFIG.anonKey);
+const payload={kind:kind.value,full_name:document.getElementById('name').value.trim(),contact:document.getElementById('contact').value.trim(),amount_range:kind.value==='seeking_credit'?(document.getElementById('range').value||null):null,consent:true};
+if(payload.full_name.length<2||payload.contact.length<5){showStatus('Confira seu nome e contato.','error');return}
+submit.disabled=true;submit.textContent='Enviando…';
+try{const {error}=await client.from('interests').insert(payload);if(error)throw error;form.reset();syncKind();showStatus('Interesse registrado. A equipe poderá entrar em contato pelo canal informado.','ok')}
+catch(err){showStatus('Não foi possível registrar agora. Verifique a configuração do serviço ou tente mais tarde. Nenhum documento ou dado bancário deve ser enviado.','error')}
+finally{submit.disabled=false;submit.textContent='Enviar interesse'}
+});
+function PIX CRED_CONFIG_READY(){return Boolean(window.PIXCRED_CONFIG.url&&window.PIXCRED_CONFIG.anonKey&&!window.PIXCRED_CONFIG.url.includes('SEU-PROJETO')&&!window.PIXCRED_CONFIG.anonKey.includes('SUA-CHAVE'))}
+</script></body></html>
