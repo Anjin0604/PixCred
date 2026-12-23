@@ -7,7 +7,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.interests (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  kind text not null check (kind in ('seeking_credit','credit_partner')),
+  kind text not null check (kind in ('seeking_credit','institution_partner','own_lender')),
   full_name text not null check (char_length(full_name) between 2 and 100),
   contact text not null check (char_length(contact) between 5 and 120),
   amount_range text null check (amount_range is null or amount_range in ('ate_1000','1000_5000','5000_10000','acima_10000')),
